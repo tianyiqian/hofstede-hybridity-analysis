@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑杂糅性指数 vs 霍夫斯泰德文化维度</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>建筑杂糅性指数与霍夫斯泰德指数关联性分析</h1>
+        <p>决策树 · 文化关联度 · 中国建筑案例 · 实时预测</p>
+        <div class="model-badge" id="modelBadge">模型未加载</div>
+    </header>
+
+    <main>
+        <!-- 导航 Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="overview">📊 概览</button>
+            <button class="tab-btn" data-tab="predict">🔮 预测</button>
+            <button class="tab-btn" data-tab="tree">🌳 决策树</button>
+            <button class="tab-btn" data-tab="cases">🏛️ 案例</button>
+        </nav>
+
+        <!-- Tab: 概览 -->
+        <section id="tab-overview" class="tab-content active">
+            <div class="card">
+                <h2>国家数据总览</h2>
+                <div style="overflow-x: auto;">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>国家</th>
+                                <th>PDI</th>
+                                <th>IDV</th>
+                                <th>MAS</th>
+                                <th>UAI</th>
+                                <th>LTO</th>
+                                <th>IVR</th>
+                                <th>实际杂糅</th>
+                                <th>预测杂糅</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr><td colspan="9">加载中…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>相关性可视化</h2>
+                <p class="hint">点击维度标签切换对比维度</p>
+                <div class="chart-controls">
+                    <label>X 轴维度：
+                        <select id="xAxisSelect"></select>
+                    </label>
+                    <label>Y 轴维度：
+                        <select id="yAxisSelect"></select>
+                    </label>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>核心发现</h2>
+                <div id="insights" class="content-box">
+                    <p>加载中…</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: 预测器 -->
+        <section id="tab-predict" class="tab-content">
+            <div class="card">
+                <h2>杂糅性指数预测器</h2>
+                <p>输入六个文化维度值，用训练好的决策树预测建筑杂糅性指数。</p>
+                <form id="predictForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>权力距离 (PDI) <span class="range">0–120</span></label>
+                            <input type="number" id="inpPdi" value="50" min="0" max="120" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>个人主义 (IDV) <span class="range">0–120</span></label>
+                            <input type="number" id="inpIdv" value="50" min="0" max="120" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>男性气质 (MAS) <span class="range">0–120</span></label>
+                            <input type="number" id="inpMas" value="50" min="0" max="120" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>不确定性规避 (UAI) <span class="range">0–120</span></label>
+                            <input type="number" id="inpUai" value="50" min="0" max="120" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>长期导向 (LTO) <span class="range">0–120</span></label>
+                            <input type="number" id="inpLto" value="50" min="0" max="120" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>放纵倾向 (IVR) <span class="range">0–120</span></label>
+                            <input type="number" id="inpIvr" value="50" min="0" max="120" step="1">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">🔮 预测</button>
+                </form>
+                <div id="predictResult" class="predict-result hidden">
+                    <h3>预测结果</h3>
+                    <div class="result-value" id="predictedValue">—</div>
+                    <h4>特征重要性排序</h4>
+                    <ul id="importanceList"></ul>
+                    <h4>决策路径</h4>
+                    <ol id="decisionPath"></ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: 决策树信息 -->
+        <section id="tab-tree" class="tab-content">
+            <div class="card">
+                <h2>模型信息</h2>
+                <div id="modelInfo" class="content-box">
+                    <p>加载中…</p>
+                </div>
+            </div>
+            <div class="card">
+                <h2>文本决策树</h2>
+                <pre id="treeText" class="tree-preview">加载中…</pre>
+            </div>
+            <div class="card">
+                <h2>特征重要性</h2>
+                <div class="chart-wrapper" style="max-height:400px;">
+                    <canvas id="importanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: 案例 -->
+        <section id="tab-cases" class="tab-content">
+            <div class="card">
+                <h2>中国典型建筑杂糅案例</h2>
+                <div id="casesContainer">加载中…</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hofstede Hybridity Analysis v2.0 · 数据来源：Hofstede Insights + 研究估算</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

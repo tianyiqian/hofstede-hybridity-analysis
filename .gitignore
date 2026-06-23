@@ -1,0 +1,30 @@
+# 依赖 & 缓存
+backend/models/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/**/__pycache__/
+*.pyc
+__pycache__/
+.venv/
+venv/
+*.egg-info/
+
+# 环境
+.env
+*.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter 检查点
+notebooks/.ipynb_checkpoints/
+
+# 日志
+*.log
